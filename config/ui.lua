@@ -2,6 +2,7 @@
 local wezterm = require("wezterm")
 
 return {
+	scrollback_lines = 500000, -- 50 万行历史记录
 	animation_fps = 60,
 	max_fps = 120,
 	front_end = "WebGpu",
@@ -18,11 +19,39 @@ return {
 	enable_scroll_bar = false, -- 是否显示滚动条
 	-- tab bar
 	enable_tab_bar = true, -- 启用标签栏
-	use_fancy_tab_bar = false, -- tabline.wez 需要 retro tab bar
+	use_fancy_tab_bar = false, -- retro tab bar 用于自定义状态栏
 	tab_bar_at_bottom = true, -- 放到底部
-	tab_max_width = 25,
+	tab_max_width = 40,
 	show_tab_index_in_tab_bar = false, -- 是否显示tab标签数
 	switch_to_last_active_tab_when_closing_tab = true,
+	-- tab bar 颜色（Catppuccin Mocha 配色）
+	colors = {
+		split = '#45475A', -- pane 分割线（Catppuccin surface1）
+		tab_bar = {
+			background = '#1e1e2e',
+			active_tab = {
+				bg_color = '#45475A',
+				fg_color = '#CDD6F4',
+				intensity = 'Bold',
+			},
+			inactive_tab = {
+				bg_color = '#1e1e2e',
+				fg_color = '#6C7086',
+			},
+			inactive_tab_hover = {
+				bg_color = '#313244',
+				fg_color = '#CDD6F4',
+			},
+			new_tab = {
+				bg_color = '#1e1e2e',
+				fg_color = '#6C7086',
+			},
+			new_tab_hover = {
+				bg_color = '#313244',
+				fg_color = '#CDD6F4',
+			},
+		},
+	},
 	macos_window_background_blur = 50, -- macOS 毛玻璃模糊效果
 	background = {
 		{
@@ -47,7 +76,7 @@ return {
 		saturation = 0.9,
 		brightness = 0.65,
 	},
-	window_decorations = "NONE",
+	window_decorations = "RESIZE",  -- 保留调整大小功能，支持全屏
 	default_cursor_style = "BlinkingBar", -- 改变光标形状
 	native_macos_fullscreen_mode = true, -- 使用 macOS 原生全屏
 }

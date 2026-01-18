@@ -2,6 +2,7 @@
 local wezterm = require("wezterm")
 local platform = require("utils.platform")()
 local act = wezterm.action
+-- local ssh = require("config.ssh")  -- 已切换到 quick_domains 插件
 
 local mod = {}
 
@@ -20,10 +21,10 @@ local keys = {
 		mods = "SHIFT",
 		action = act.SendString("\n"),
 	},
-	-- Cmd+Enter 切换全屏
+	-- Shift+Cmd+Enter 切换全屏
 	{
 		key = "Enter",
-		mods = "CMD",
+		mods = "SHIFT|CMD",
 		action = act.ToggleFullScreen,
 	},
 	-- Cmd+D 垂直拆分（左右）
@@ -54,7 +55,7 @@ local keys = {
 	{
 		key = "w",
 		mods = "CMD",
-		action = act.CloseCurrentPane({ confirm = true }),
+		action = act.CloseCurrentPane({ confirm = false }),
 	},
 	-- Cmd+方向键 切换窗格
 	{
@@ -77,6 +78,13 @@ local keys = {
 		mods = "CMD",
 		action = act.ActivatePaneDirection("Down"),
 	},
+	-- Cmd+Shift+S 打开 SSH 选择器（新标签页）
+	-- 已切换到 quick_domains 插件，使用其默认快捷键
+	-- {
+	-- 	key = "s",
+	-- 	mods = "CMD|SHIFT",
+	-- 	action = ssh.selector(),
+	-- },
 }
 
 return {
